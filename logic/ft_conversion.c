@@ -6,11 +6,27 @@
 /*   By: baantoin <baantoin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 16:09:13 by baantoin          #+#    #+#             */
-/*   Updated: 2026/12/03 10:47:28 by baantoin         ###   ########.fr       */
+/*   Updated: 2026/12/14 17:20:22 by baantoin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../header/ft_printf.h"
+
+int	ft_valid_conversion(char format)
+{
+	const char	*conversion;
+	int			i;
+
+	conversion = "cspdiuxX%";
+	i = 0;
+	while (conversion[i])
+	{
+		if (conversion[i] == format)
+			return (1);
+		i++;
+	}
+	return (0);
+}
 
 int	ft_conversion(va_list args, char format)
 {
